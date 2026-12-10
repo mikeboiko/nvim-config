@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nvim-mcp": {
+      "command": "/home/mike/.cargo/bin/nvim-mcp",
+      "args": ["--connect", "auto", "--always-expose-connection-tools"]
+    }
+  }
+}
