@@ -75,10 +75,6 @@
     "branch": "main",
     "commit": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d"
   },
-  "live-server.nvim": {
-    "branch": "main",
-    "commit": "4cb5c94a84cc653e0b32e0c9aed95465a36fc94d"
-  },
   "log-highlight.nvim": {
     "branch": "main",
     "commit": "b2e00cfd41ca94338265a595f3f3f423d9f9322e"
@@ -91,13 +87,13 @@
     "branch": "master",
     "commit": "221ce6b2d999187044529f49da6554a92f740a96"
   },
-  "markdown-preview.nvim": {
-    "branch": "main",
-    "commit": "ea65117cba18469d65d876fcb7c14fc740b748b4"
-  },
   "mason.nvim": {
     "branch": "main",
     "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d"
+  },
+  "mdkite.nvim": {
+    "branch": "main",
+    "commit": "ea65117cba18469d65d876fcb7c14fc740b748b4"
   },
   "mini.comment": {
     "branch": "main",

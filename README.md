@@ -21,8 +21,8 @@ A Lua-only Neovim configuration focused on fast navigation, solid language tooli
 - Plugin management: `lazy.nvim`
 - Navigation and UI: `fzf-lua`, `nvim-tree.lua`, `aerial.nvim`, `treesitter-context.nvim`, `lualine.nvim`, `snacks.nvim` (notifications and popup input), `nvim-origami`
 - Completion and editing: `blink.cmp`, `copilot.lua`, `blink-cmp-copilot`, `nvim-autopairs`, `nvim-surround`, `substitute.nvim`
-- Markdown workflow: `selimacerbas/markdown-preview.nvim`, `img-paste.vim`
-- Markdown preview uses per-instance servers, so `:MarkdownPreview` always opens a fresh preview instead of silently attaching to an older Neovim session.
+- Markdown workflow: `selimacerbas/mdkite.nvim`, `img-paste.vim`
+- Markdown preview uses per-instance servers, so `:MdKite` always opens a fresh preview instead of silently attaching to an older Neovim session.
 - Markdown conceal hides emphasis, inline-code, and link markup and adds table-aware inline padding so pipe-table columns stay aligned.
 - Markdown prose is spell-checked while fenced and indented code blocks are excluded through Tree-sitter.
 - Markdown folds use a custom Tree-sitter section query to retain trailing blank lines, with `nvim-origami` and a `zx` refresh on markdown `InsertLeave` and `TextChanged` events.
@@ -77,7 +77,7 @@ different virtual environments in the same Neovim session.
 - `stylua` for Lua formatting and style checks
 - `ctags` for the Gutentags tag workflow
 - `make` for building `CopilotChat.nvim`
-- Optional: `mmdr` (`cargo install mermaid-rs-renderer`) for Rust-backed Mermaid rendering in `markdown-preview.nvim`; the configured renderer uses browser-side Mermaid.js
+- Optional: `mmdr` (`cargo install mermaid-rs-renderer`) for Rust-backed Mermaid rendering in `mdkite.nvim`; the configured renderer uses browser-side Mermaid.js
 - `tree-sitter` CLI for compiling Tree-sitter parsers
 - `unzip` for extracting Mason packages
 - .NET SDK for the C# Roslyn language server
