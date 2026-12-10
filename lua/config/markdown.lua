@@ -28,6 +28,7 @@ local function get_queries()
         (shortcut_link)
         (full_reference_link)
         (collapsed_reference_link)
+        (backslash_escape)
       ] @span
     ]]
   )
@@ -174,6 +175,13 @@ end
 
 local function span_concealed_width(span, bufnr)
   local span_type = span:type()
+
+  if span_type == 'backslash_escape' then
+    -- Only the backslash is concealed; the escaped character is displayed.
+    local text = vim.treesitter.get_node_text(span, bufnr)
+    return math.max(0, vim.fn.strdisplaywidth(text) - 1)
+  end
+
   local width = 0
 
   for child in span:iter_children() do

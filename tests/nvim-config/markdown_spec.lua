@@ -115,6 +115,28 @@ describe('nvim-config markdown helpers', function()
     vim.api.nvim_buf_delete(bufnr, { force = true })
   end)
 
+  it('pads escaped characters in pipe-table cells', function()
+    local bufnr = vim.api.nvim_create_buf(false, true)
+    vim.api.nvim_set_current_buf(bufnr)
+    vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, {
+      '| A      | B |',
+      '| ------ | - |',
+      '| $180\\* | x |',
+    })
+    vim.bo[bufnr].filetype = 'markdown'
+    vim.wo.conceallevel = 2
+    vim.wo.concealcursor = 'nc'
+
+    local padding = markdown.compute_padding(bufnr)
+
+    -- `\*` displays as `*`: only the backslash is concealed
+    assert.equal(1, #padding)
+    assert.equal(2, padding[1].row)
+    assert.equal(' ', padding[1].text)
+
+    vim.api.nvim_buf_delete(bufnr, { force = true })
+  end)
+
   it('clears padding when conceal is disabled', function()
     local bufnr = make_table_buffer()
     markdown.refresh(bufnr)
