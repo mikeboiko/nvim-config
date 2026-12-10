@@ -79,3 +79,17 @@
 - CopilotChat defaults to GPT-6 Luna at maximum reasoning effort; its provider wrapper adds `reasoning.effort = 'max'` to Responses API requests because CopilotChat.nvim has no native effort option.
 - Project-local overrides are expected. `lua/config/options.lua` enables both `exrc` and `secure`, so `.nvim.lua` files in other repositories can affect runtime behavior during debugging.
 - Snippets are JSON-based and registered through `snippets/package.json`; completion pulls them in through `blink.cmp` plus `friendly-snippets`.
+
+## Neovim MCP server (live-instance troubleshooting)
+
+- `lua/plugins/nvim-mcp.lua` loads `linw1995/nvim-mcp`: a companion Lua plugin plus a Rust MCP server binary. The Lazy `build` step installs the binary from the plugin checkout (`cargo install --path .` -> `~/.cargo/bin/nvim-mcp`), so plugin and server stay in sync; the plugin registers a per-instance socket at `$XDG_RUNTIME_DIR/nvim-mcp.<project-hash>.<pid>.sock` and skips transient git commit-message instances. `nvim-mcp --version` embeds the plugin commit - check it when socket discovery misbehaves after an update, and update plugin, binary, and `lazy-lock.json` together.
+- An external MCP client (OpenCode, or another client configured with the same binary) can inspect and drive a running instance through the `nvim-mcp` tools. Connection-aware tools take a `connection_id`: prefer the auto-connected instance for the current project, otherwise `get_targets` + `connect`. Only touch the instance matching the current project unless the user directs otherwise; several instances can be running at once.
+- Primary use is debugging this config in the live instance instead of guessing from files alone:
+  - Startup or plugin errors: capture `:messages` via `exec_lua` (`vim.api.nvim_exec2("messages", { output = true }).output`).
+  - Markdown table/conceal misalignment: compare raw lines with `read`, inspect padding extmarks and Tree-sitter nodes for `lua/config/markdown.lua`, and measure alignment with `screenpos`.
+  - LSP problems: `lsp_clients`, `buffer_diagnostics`, workspace diagnostic resources, and `wait_for_lsp_ready` against the servers configured in `lua/plugins/lspconfig.lua` (roslyn, basedpyright, lua_ls), plus hover/definition/references tools.
+  - Mapping, option, or autocmd questions: dump the live state with `exec_lua` (`nvim_get_option_value`, `maparg`, `nvim_get_autocmds`) for the current buffer/window instead of inferring it from config files.
+  - General state: `list_buffers`, `cursor_position`, `read` (ranges and unopened paths), and `navigate`.
+  - Verifying a fix live: reload the affected module and refresh (for example `config.markdown.refresh(bufnr)`) in the instance, then re-measure before asking for a restart.
+- `exec_lua` is arbitrary code execution in the user's editor. Stay read-only first, confirm with the user before any mutating call (writes, commands, Lazy/Mason operations, LSP restarts, saves), and prefer in-memory undoable changes.
+- No target found means no instance has loaded the plugin yet (instances started before the plugin was installed never register a socket). Ask the user to restart Neovim in the project rather than working around it from the client side.
