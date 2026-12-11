@@ -4,12 +4,7 @@
     "servers": {
       "nvim-mcp": {
         "type": "local",
-        "command": [
-          "/home/mike/.cargo/bin/nvim-mcp",
-          "--connect",
-          "auto",
-          "--always-expose-connection-tools"
-        ],
+        "command": ["/home/mike/.cargo/bin/nvim-mcp", "--connect", "auto"],
         "protocol": "legacy"
       }
     }
