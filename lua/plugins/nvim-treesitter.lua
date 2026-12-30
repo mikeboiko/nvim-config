@@ -65,6 +65,7 @@ return {
           'vue',
           'xml',
           'yaml',
+          'zsh',
         }, {
           max_jobs = 8,
         })
